@@ -1,19 +1,16 @@
-## Titanic Survival Prediction 
+# Titanic Survival Prediction
 
-### The focus of this project is on Data Cleaning, Data Analysis, Gaining an insight from Pycaret Classification tool over best ML algorithms, hyperparameter tuning through GridSearchCV for top ML algorithms and generating Pipeline for the best algorithm.
+A tabular classification case study using the historical Titanic passenger dataset. The local baseline compares logistic regression with the majority class.
 
-### After applying Pycaret Classificaiton over the cleaned data, top models are selected for hyper-parameter tuning through GridSearchCV tool:
-#### 1. LightGBM Classifier
-#### 2. Gradient Boosting Classifier
-#### 3. Ridge Classifier
-#### 4. RandomForest Classifier
-#### 5. Decision Tree Classifier
-#### 6. Logistic Regression
-#### 7. XGB Classifier
-#### 8. SVM Classifier
-#### 9. KNeighbors Classifer
+```sh
+python -m pip install -r requirements.txt
+python baseline.py
+```
 
-### Then the performance of these models are compared together based on R2Score and RMSE factors.
-### The best model (DecisionTree Classifier) is then used to create a pipeline.
-### After repeating the prerocessing steps for test dataset accordingly like scaling, OneHotEncoding, managing missing data;
-### the pipeline is applied over the finalized test dataset and the predicted values are compared with the actual values from test dataset.
+The benchmark fits numeric imputation, scaling, and categorical encoding inside the training pipeline. Reported metrics come from a stratified split of the labeled `train.csv`. The competition `test.csv` has no labels.
+
+[Titanic.ipynb](Titanic.ipynb) contains exploratory visualizations and a broader comparison using PyCaret and grid search. Start with the baseline for reproducible accuracy and F1.
+
+## Example result
+
+On the bundled holdout, logistic regression achieved **80.4% accuracy and 0.724 F1**. The majority-class accuracy was **61.5%**.
