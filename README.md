@@ -1,6 +1,20 @@
-# Titanic Survival Prediction
+# Titanic Survival Classification
 
-A tabular classification case study using the historical Titanic passenger dataset. The local baseline compares logistic regression with the majority class.
+Compares a reproducible classification pipeline with a majority-class baseline on labeled historical data.
+
+[Run the project](#quick-start) · [Verification](#verification) · [Files](#repository-map)
+
+| | |
+| --- | --- |
+| Stack | Python · scikit-learn · PyCaret notebook |
+| Entry point | [`baseline.py`](baseline.py) |
+| Focus | classification · scikit-learn · titanic · supervised-learning |
+
+## How it works
+
+`Passenger data → stratified split → imputation and encoding → classification → accuracy and F1`
+
+## Quick start
 
 ```sh
 python -m pip install -r requirements.txt
@@ -11,6 +25,19 @@ The benchmark fits numeric imputation, scaling, and categorical encoding inside 
 
 [Titanic.ipynb](Titanic.ipynb) contains exploratory visualizations and a broader comparison using PyCaret and grid search. Start with the baseline for reproducible accuracy and F1.
 
-## Example result
+## Verification
 
-On the bundled holdout, logistic regression achieved **80.4% accuracy and 0.724 F1**. The majority-class accuracy was **61.5%**.
+Logistic regression achieved 80.4% accuracy and F1 0.724 on the bundled holdout.
+
+## Repository map
+
+| Path | Purpose |
+| --- | --- |
+| [`baseline.py`](baseline.py) | Reproducible evaluation |
+| [`Titanic.ipynb`](Titanic.ipynb) | EDA and model searches |
+| [`train.csv`](train.csv) | Labeled data |
+| [`test.csv`](test.csv) | Unlabeled competition data |
+
+## Scope
+
+The separate competition test CSV has no labels. Published metrics refer to the local labeled holdout.
